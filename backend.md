@@ -18,6 +18,41 @@ endpoint, the method, the path, what to send, and what comes back.
   or registers, and the browser sends it with every later request by itself. The
   JavaScript never stores a password or a token.
 
+### Guests
+
+A visitor who is not logged in can play a full game, but a guest's game is never sent
+to the server.
+
+- **What a guest uses:** `api/words.php` for the word lists, and `api/leaderboard.php`
+  to look at the leaderboard. Everything else about their game happens in the browser:
+  the target, the guesses, the timer and the score.
+- **What a guest never sends:** `api/games/start.php` and `api/games/complete.php`.
+  Both answer a guest with a 401, so check who is logged in first (`api/me.php`) and
+  skip them.
+- **What that means for the player:** a guest has no saved statistics and does not
+  appear on the leaderboard. A game finished as a guest cannot be credited afterwards,
+  even if they log in or register straight after it.
+
+### Keeping time
+
+The browser times the game; the server only checks that the time is believable:
+
+- **When to start:** the moment the board becomes playable. For a logged-in player
+  that is when the response from `api/games/start.php` arrives, never before it: the
+  server measures from when it recorded the start, and refuses a duration longer than
+  its own measurement (plus 5 seconds of leeway). For a guest it is when the target
+  has been picked.
+- **When to stop:** the moment the winning guess, or the sixth guess, is submitted.
+  Take the final time then, before any reveal animation and before sending the
+  request, so neither is counted.
+- **What to send:** `duration_seconds` in seconds, not milliseconds. Whole or
+  fractional are both accepted, and the server rounds to the nearest whole second.
+  Sending whole seconds, rounded down, keeps what was shown to the player and what
+  gets stored the same.
+- **The one-hour limit:** a duration over 3600 is refused with `invalid_result`, and
+  the game is not recorded. Cap the value sent at 3600, so a game left open for over an
+  hour can still be completed.
+
 ### Errors
 
 Every error has the same body:
@@ -317,27 +352,6 @@ be sent twice.
 | 404    | `game_not_found`       | No such game, or it belongs to someone else                |
 | 409    | `game_not_in_progress` | The game was already completed, or replaced by a newer one |
 | 401    | `not_logged_in`        | The session ended; send the player to log in               |
-
-### Keeping time
-
-The browser times the game; the server only checks that the time is believable. What
-is recommended:
-
-- **When to start:** the moment the board becomes playable. For a logged-in player
-  that is when the response from `api/games/start.php` arrives, never before it: the
-  server measures from when it recorded the start, and refuses a duration longer than
-  its own measurement (plus 5 seconds of leeway). For a guest it is when the target
-  has been picked.
-- **When to stop:** the moment the winning guess, or the sixth guess, is submitted.
-  Take the final time then, before any reveal animation and before sending the
-  request, so neither is counted.
-- **What to send:** `duration_seconds` in seconds, not milliseconds. Whole or
-  fractional are both accepted, and the server rounds to the nearest whole second.
-  Sending whole seconds, rounded down, keeps what was shown to the player and what
-  gets stored the same.
-- **The one-hour limit:** a duration over 3600 is refused with `invalid_result`, and
-  the game is not recorded. Cap the value sent at 3600, so a game left open for over an
-  hour can still be completed.
 
 ### Leaderboard
 

@@ -129,6 +129,16 @@ The leaderboard sorts by `username`, `score`, `games_played`, `completed_games`,
   the server recorded the game starting.
 - A game is completed once, and only by the player who started it.
 
+### Guests
+
+A visitor who is not logged in can play a full game, but a guest's game is never sent
+to the server. The browser runs it alone: the page fetches the word lists, and skips
+`games/start.php` and `games/complete.php`, which both respond 401 without a login.
+
+A guest therefore has no saved statistics and no row on the leaderboard, and a game
+played as a guest cannot be credited to an account afterwards. Every row in `games`
+belongs to a registered player.
+
 ### Sessions
 
 Logging in is kept by a PHP session, managed on the server. The player's id is stored
