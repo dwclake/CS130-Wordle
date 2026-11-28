@@ -18,6 +18,46 @@ endpoint, the method, the path, what to send, and what comes back.
   or registers, and the browser sends it with every later request by itself. The
   JavaScript never stores a password or a token.
 
+### Who keeps track of what
+
+The server does not play the game. It hands out the word lists, remembers who is
+logged in, and records how each game ended; everything that happens during a game is
+the frontend's.
+
+**Handled by the backend.** The frontend asks for these, and never stores or works
+them out itself:
+
+| What                             | Where it comes from                                                    |
+| -------------------------------- | ---------------------------------------------------------------------- |
+| The word lists                   | `api/words.php`                                                        |
+| Accounts and passwords           | Register and log in; the password is only ever sent, never kept        |
+| Who is logged in                 | A cookie the browser handles by itself; ask `api/me.php`               |
+| The record of each game          | Created by `api/games/start.php`, finished by `api/games/complete.php` |
+| The score of a finished game     | Worked out by the server, returned as `game.score`                     |
+| A player's cumulative statistics | `api/me.php`, and the response to completing a game                    |
+| The leaderboard, and its sorting | `api/leaderboard.php`                                                  |
+| Games left unfinished            | Marked as abandoned when the player starts another                     |
+
+**What the frontend needs to handle.**
+
+| What                                         | Notes                                                            |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| The word lists, once loaded                  | Held in memory for the page, to pick targets and check guesses   |
+| The target word                              | Picked at random from `answers`; never sent to the server        |
+| The guesses, and the current row             | The board's whole state                                          |
+| Whether a guess is valid                     | Five letters, and in `allowed`                                   |
+| The colour of each letter                    | Including the rule for repeated letters                          |
+| The state of the on-screen keyboard          | Which letters are known to be correct, present or absent         |
+| How many guesses have been submitted         | Sent as `attempts` when the game is completed                    |
+| Whether the game is won, lost or still going | Sent as `won` when the game is completed                         |
+| The start time, and the elapsed time         | Sent as `duration_seconds`; see "Keeping time"                   |
+| The score still on offer                     | For display during the game: 1024, halved after each wrong guess |
+| The `game_id` of the game in progress        | From starting the game, until it is completed                    |
+| Whether the visitor is a guest               | From asking `api/me.php` when the page loads                     |
+
+Nothing has to survive a page reload. The login survives by itself, through the
+cookie; a game that was in progress is lost, and the next one started replaces it.
+
 ### Keeping time
 
 The browser times the game; the server only checks that the time is believable:
