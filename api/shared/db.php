@@ -6,9 +6,6 @@
  *
  * The database sets itself up: the first request that finds it or its tables missing
  * creates them from db/schema.sql, so installing the site takes no commands.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 /** The settings in config.php, read once. */

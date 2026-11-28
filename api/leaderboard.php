@@ -8,9 +8,6 @@
  * out, they default to the highest score first.
  *
  * Responds `{"sort", "direction", "rows": [{"username", ...statistics}]}`.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 require_once __DIR__ . '/shared/bootstrap.php';

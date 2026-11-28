@@ -5,9 +5,6 @@
  *
  * Takes `{"username", "password"}`. Responds `{"user": {"user_id", "username"}}`, or
  * a 401 that does not say which of the two was wrong.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 require_once __DIR__ . '/../shared/bootstrap.php';

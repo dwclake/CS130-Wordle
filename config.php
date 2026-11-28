@@ -2,12 +2,7 @@
 
 /**
  * The settings the server needs: how to reach the database, which word lists to play
- * with, and the limits it enforces. Copy this file to config.php and fill in your own
- * values; config.php is never committed, so the database password stays out of the
- * repository.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
+ * with, and the limits it enforces. Change the values here to suit your own setup.
  */
 
 return [

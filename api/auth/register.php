@@ -5,9 +5,6 @@
  *
  * Takes `{"username", "password"}`. Responds 201 with `{"user": {"user_id",
  * "username"}}`, a 422 if either is not acceptable, or a 409 if the name is taken.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 require_once __DIR__ . '/../shared/bootstrap.php';

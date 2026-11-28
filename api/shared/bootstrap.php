@@ -4,9 +4,6 @@
  * The start of every API request. Each endpoint requires this file first: it loads the
  * shared functions, makes any failure a JSON error instead of a page of PHP output,
  * and starts the session.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 require_once __DIR__ . '/http.php';

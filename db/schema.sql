@@ -4,13 +4,10 @@
  * player's history and totals cannot disagree.
  *
  * Run by api/shared/db.php the first time the site is used, when it finds the tables
- * missing; it can also be imported by hand into an existing database.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
+ * missing.
  */
 
-/* The collation ignores case, so "Devon" and "devon" are the same username. */
+/* The collation ignores case, so "User" and "user" are the same username. */
 CREATE TABLE IF NOT EXISTS users (
 	user_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
 	username VARCHAR(20) NOT NULL,

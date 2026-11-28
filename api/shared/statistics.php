@@ -3,9 +3,6 @@
 /**
  * Each player's cumulative statistics, added up from their rows in games. The game
  * page and the leaderboard both read them here, so the two always agree.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 /**

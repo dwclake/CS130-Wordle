@@ -64,7 +64,7 @@ Every status code the server can answer with:
 Two shapes come back from several of them:
 
 ```json
-"user": { "user_id": 1, "username": "devon" }
+"user": { "user_id": 1, "username": "user" }
 
 "statistics": {
 	"score": 768,
@@ -112,7 +112,7 @@ is still complete when it arrives.
 Send:
 
 ```json
-{ "username": "devon", "password": "Abcdefg1" }
+{ "username": "user", "password": "Abcdefg1" }
 ```
 
 **Success**
@@ -124,7 +124,7 @@ Send:
 The body:
 
 ```json
-{ "user": { "user_id": 1, "username": "devon" } }
+{ "user": { "user_id": 1, "username": "user" } }
 ```
 
 Registering also logs the new player in, so there is no need to call login after it.
@@ -132,7 +132,7 @@ Registering also logs the new player in, so there is no need to call login after
 The rules the server checks, which the form should check too:
 
 - A username is 3 to 20 letters, digits or underscores. Capitals do not make a
-  different name: `Devon` and `devon` are the same account.
+  different name: `User` and `user` are the same account.
 - A password is 8 to 72 characters, reqiuring atleast one lowercase letter, one uppercase letter and one
   digit.
 
@@ -150,7 +150,7 @@ The rules the server checks, which the form should check too:
 Send:
 
 ```json
-{ "username": "devon", "password": "Abcdefg1" }
+{ "username": "user", "password": "Abcdefg1" }
 ```
 
 **Success**
@@ -162,7 +162,7 @@ Send:
 The body:
 
 ```json
-{ "user": { "user_id": 1, "username": "devon" } }
+{ "user": { "user_id": 1, "username": "user" } }
 ```
 
 **Errors**
@@ -204,7 +204,7 @@ The body:
 
 ```json
 {
-	"user": { "user_id": 1, "username": "devon" },
+	"user": { "user_id": 1, "username": "user" },
 	"statistics": {
 		"score": 768,
 		"games_played": 3,
@@ -318,6 +318,27 @@ be sent twice.
 | 409    | `game_not_in_progress` | The game was already completed, or replaced by a newer one |
 | 401    | `not_logged_in`        | The session ended; send the player to log in               |
 
+### Keeping time
+
+The browser times the game; the server only checks that the time is believable. What
+is recommended:
+
+- **When to start:** the moment the board becomes playable. For a logged-in player
+  that is when the response from `api/games/start.php` arrives, never before it: the
+  server measures from when it recorded the start, and refuses a duration longer than
+  its own measurement (plus 5 seconds of leeway). For a guest it is when the target
+  has been picked.
+- **When to stop:** the moment the winning guess, or the sixth guess, is submitted.
+  Take the final time then, before any reveal animation and before sending the
+  request, so neither is counted.
+- **What to send:** `duration_seconds` in seconds, not milliseconds. Whole or
+  fractional are both accepted, and the server rounds to the nearest whole second.
+  Sending whole seconds, rounded down, keeps what was shown to the player and what
+  gets stored the same.
+- **The one-hour limit:** a duration over 3600 is refused with `invalid_result`, and
+  the game is not recorded. Cap the value sent at 3600, so a game left open for over an
+  hour can still be completed.
+
 ### Leaderboard
 
 **GET `api/leaderboard.php?sort=score&direction=desc`**
@@ -343,7 +364,7 @@ The body:
 	"direction": "desc",
 	"rows": [
 		{
-			"username": "devon",
+			"username": "user",
 			"score": 768,
 			"games_played": 3,
 			"completed_games": 2,

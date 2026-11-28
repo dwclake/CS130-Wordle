@@ -1,15 +1,19 @@
 # Wordle
 
 A Wordle website for CSCI 130. The game runs in the browser; the PHP server supplies
-the word lists and stores accounts, games and statistics in MariaDB.
+the word lists and stores accounts, games and statistics in MariaDB. (**Currently only holds backend information**)
 
-## Setup
+## Backend
+
+`backend.md` go into detail about the API, what it expects, and what it provides.
+
+### Setup
 
 Needs XAMPP (Apache, PHP 8.2 or later, MariaDB), with this folder inside `htdocs`.
 
 1. Start Apache and MySQL from the XAMPP control panel.
-2. Copy `config.example.php` to `config.php`, and set the database user and password
-   if yours differ from XAMPP's defaults.
+2. In `config.php`, set the database user and password if yours differ from XAMPP's
+   defaults.
 3. Open the site.
 
 There is nothing to run. The first request creates the database and its tables from
@@ -17,8 +21,7 @@ There is nothing to run. The first request creates the database and its tables f
 
 ### Settings
 
-`config.php` returns an array of settings. It is not committed, and cannot be requested
-from a browser.
+`config.php` returns an array of settings. It cannot be requested from a browser.
 
 | Setting                    | Meaning                                              | Default                |
 | -------------------------- | ---------------------------------------------------- | ---------------------- |
@@ -32,7 +35,7 @@ from a browser.
 
 ## Word lists
 
-No words are written into the code. They are imported from the two files named in
+Word lists are imported from the two files named in
 `config.php` into the `words` table, and the browser fetches them from `api/words.php`.
 
 To play with other lists, point `answers_file` and `allowed_file` at them. A path is
@@ -112,8 +115,8 @@ The leaderboard sorts by `username`, `score`, `games_played`, `completed_games`,
 
 ### Rules the server enforces
 
-- A username is 3 to 20 letters, digits or underscores. A password is 8 to 72
-  characters, requiring one lowercase letter, one uppercase letter and one digit.
+- A username is 3 to 20 letters, digits or underscores.
+- A password is 8 to 72 characters, requiring one lowercase letter, one uppercase letter and one digit.
 - A password is stored only as a hash, made by PHP's `password_hash` with its default
   algorithm. In XAMPP's PHP that is bcrypt with a cost of 10, salted separately for
   each password. The stored string holds the algorithm, the cost, the salt and the hash
@@ -125,3 +128,7 @@ The leaderboard sorts by `username`, `score`, `games_played`, `completed_games`,
 - A duration is from 0 to `maximum_duration_seconds`, and no longer than the time since
   the server recorded the game starting.
 - A game is completed once, and only by the player who started it.
+
+### Sources
+
+- Provided word lists taken from: https://github.com/seanpatlan/wordle-words/tree/main

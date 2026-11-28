@@ -7,9 +7,6 @@
  * Responds `{"answers": [...], "allowed": [...]}`: a target is picked from answers,
  * and a guess must be in allowed, which includes every answer. Responds 503 if the
  * files are missing, or have no five-letter words in them.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 require_once __DIR__ . '/shared/bootstrap.php';

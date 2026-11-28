@@ -3,9 +3,6 @@
 /**
  * Reading requests and sending responses. Every endpoint answers in JSON, and every
  * error has the same shape, so the client can handle them all in one place.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 /** Sends `$data` as the JSON response, and ends the request. */

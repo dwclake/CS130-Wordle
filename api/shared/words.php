@@ -11,9 +11,6 @@
  *
  * A game needs two lists, the answers a target is picked from and the words allowed
  * as guesses. With only an answers file set, every word in it is both.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 /** Thrown when the word lists cannot be served; its message is safe to show a player. */

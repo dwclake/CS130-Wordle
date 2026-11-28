@@ -10,9 +10,6 @@
  * - 422 if the result is not a possible one;
  * - 404 if the game does not exist, or is another player's;
  * - 409 if the game is no longer in progress, so it cannot be completed twice.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 require_once __DIR__ . '/../shared/bootstrap.php';

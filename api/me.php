@@ -5,9 +5,6 @@
  *
  * Responds `{"user": {"user_id", "username"}, "statistics": {...}}`, or a 401 for a
  * guest. The pages use it to show who is logged in.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 require_once __DIR__ . '/shared/bootstrap.php';

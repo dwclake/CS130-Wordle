@@ -3,9 +3,6 @@
 /**
  * Who is making the request. Logging in stores the player's id in a PHP session, kept
  * on the server; the browser only ever holds the session's cookie.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 /** Starts the session, with a cookie that scripts and other sites cannot use. */

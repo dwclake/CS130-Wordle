@@ -6,9 +6,6 @@
  * Responds 201 with `{"game_id"}`, which the client sends back when the game ends.
  * A game the player left unfinished becomes abandoned, so they only ever have one in
  * progress.
- *
- * Author: Devon Webb
- * Created: 2026-11-28
  */
 
 require_once __DIR__ . '/../shared/bootstrap.php';
