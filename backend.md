@@ -70,16 +70,16 @@ answer with something that is not JSON. Both need handling as well as the errors
 
 ## The endpoints
 
-| Method | Path                           | Needs login | Body                                | Success | Returns                   |
-| ------ | ------------------------------ | ----------- | ----------------------------------- | ------- | ------------------------- |
-| GET    | `api/words.php`                | No          | none                                | 200     | `{answers, allowed}`      |
-| POST   | `api/auth/register.php`        | No          | `{username, password}`              | 201     | `{user}`                  |
-| POST   | `api/auth/login.php`           | No          | `{username, password}`              | 200     | `{user}`                  |
-| POST   | `api/auth/logout.php`          | Yes         | none                                | 204     | nothing                   |
-| GET    | `api/me.php`                   | Yes         | none                                | 200     | `{user, statistics}`      |
-| POST   | `api/games/start.php`          | Yes         | none                                | 201     | `{game_id}`               |
-| POST   | `api/games/complete.php?id=12` | Yes         | `{won, attempts, duration_seconds}` | 200     | `{game, statistics}`      |
-| GET    | `api/leaderboard.php`          | No          | none                                | 200     | `{sort, direction, rows}` |
+| Method | Path                                                      | Needs login | Body                                | Success | Returns                   |
+| ------ | --------------------------------------------------------- | ----------- | ----------------------------------- | ------- | ------------------------- |
+| GET    | `api/words.php`                                           | No          | none                                | 200     | `{answers, allowed}`      |
+| POST   | `api/auth/register.php`                                   | No          | `{username, password}`              | 201     | `{user}`                  |
+| POST   | `api/auth/login.php`                                      | No          | `{username, password}`              | 200     | `{user}`                  |
+| POST   | `api/auth/logout.php`                                     | Yes         | none                                | 204     | nothing                   |
+| GET    | `api/me.php`                                              | Yes         | none                                | 200     | `{user, statistics}`      |
+| POST   | `api/games/start.php`                                     | Yes         | none                                | 201     | `{game_id}`               |
+| POST   | `api/games/complete.php?id=${gameId}`                     | Yes         | `{won, attempts, duration_seconds}` | 200     | `{game, statistics}`      |
+| GET    | `api/leaderboard.php?sort=${sort}&direction=${direction}` | No          | none                                | 200     | `{sort, direction, rows}` |
 
 Every status code the server can answer with:
 
@@ -293,10 +293,11 @@ Keep the `game_id`: it is needed to complete the game.
 
 ### Complete a game
 
-**POST `api/games/complete.php?id=12`**
+**POST `api/games/complete.php?id=${gameId}`**
 
-The `id` in the path is the `game_id` from starting the game. Send it when the game is
-won, or when the sixth guess is wrong:
+`gameId` is the `game_id` that starting the game returned, so the path sent is, for
+example, `api/games/complete.php?id=12`. Send it when the game is won, or when the sixth
+guess is wrong:
 
 ```json
 { "won": true, "attempts": 3, "duration_seconds": 95 }
@@ -356,9 +357,10 @@ be sent twice.
 
 ### Leaderboard
 
-**GET `api/leaderboard.php?sort=score&direction=desc`**
+**GET `api/leaderboard.php?sort=${sort}&direction=${direction}`**
 
-Both parts of the query string are optional:
+For example, `api/leaderboard.php?sort=total_time_seconds&direction=asc`. Both parts of
+the query string are optional:
 
 - `sort` is one of `username`, `score`, `games_played`, `completed_games`, `games_won`
   or `total_time_seconds`.
