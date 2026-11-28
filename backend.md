@@ -18,21 +18,6 @@ endpoint, the method, the path, what to send, and what comes back.
   or registers, and the browser sends it with every later request by itself. The
   JavaScript never stores a password or a token.
 
-### Guests
-
-A visitor who is not logged in can play a full game, but a guest's game is never sent
-to the server.
-
-- **What a guest uses:** `api/words.php` for the word lists, and `api/leaderboard.php`
-  to look at the leaderboard. Everything else about their game happens in the browser:
-  the target, the guesses, the timer and the score.
-- **What a guest never sends:** `api/games/start.php` and `api/games/complete.php`.
-  Both answer a guest with a 401, so check who is logged in first (`api/me.php`) and
-  skip them.
-- **What that means for the player:** a guest has no saved statistics and does not
-  appear on the leaderboard. A game finished as a guest cannot be credited afterwards,
-  even if they log in or register straight after it.
-
 ### Keeping time
 
 The browser times the game; the server only checks that the time is believable:
@@ -52,6 +37,22 @@ The browser times the game; the server only checks that the time is believable:
 - **The one-hour limit:** a duration over 3600 is refused with `invalid_result`, and
   the game is not recorded. Cap the value sent at 3600, so a game left open for over an
   hour can still be completed.
+
+### Guests
+
+As per the project requirements: visitor who is not logged in can play a full game, but a guest's game is never sent
+to the server. So `api/me.php` must be used to check if the user is logged in before starting a game, and game info
+must then be handled temporarily in the frontend instead of in the backend.
+
+- **What a guest uses:** `api/words.php` for the word lists, and `api/leaderboard.php`
+  to look at the leaderboard. Everything else about their game happens in the browser:
+  the target, the guesses, the timer and the score.
+- **What a guest never sends:** `api/games/start.php` and `api/games/complete.php`.
+  Both answer a guest with a 401, so check who is logged in first (`api/me.php`) and
+  skip them.
+- **What that means for the player:** a guest has no saved statistics and does not
+  appear on the leaderboard. A game finished as a guest cannot be credited afterwards,
+  even if they log in or register straight after it.
 
 ### Errors
 
