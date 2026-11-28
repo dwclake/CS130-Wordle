@@ -129,6 +129,32 @@ The leaderboard sorts by `username`, `score`, `games_played`, `completed_games`,
   the server recorded the game starting.
 - A game is completed once, and only by the player who started it.
 
+### Sessions
+
+Logging in is kept by a PHP session, managed on the server. The player's id is stored
+in `$_SESSION` on the server; the browser holds only a cookie, `wordle_session`, with a
+random session id in it. The code is in `api/shared/authentication.php`.
+
+- Every endpoint that needs a login checks the session first, and responds 401 without
+  one.
+- Logging out clears the session on the server and expires the cookie.
+- The session id is replaced when a player logs in, so an id planted in the browser
+  beforehand is worthless.
+- The server refuses a session id it did not issue itself (`session.use_strict_mode`).
+
+The cookie is protected by three flags:
+
+| Flag           | What it does                                                             | When it is set                   |
+| -------------- | ------------------------------------------------------------------------ | -------------------------------- |
+| `HttpOnly`     | JavaScript cannot read the cookie, so an injected script cannot steal it | Always                           |
+| `SameSite=Lax` | Other sites cannot make the browser send it with a POST                  | Always                           |
+| `Secure`       | The browser sends the cookie only over HTTPS                             | When the site is used over HTTPS |
+
+`Secure` depends on how the site is reached, because a browser never sends a `Secure`
+cookie back over plain HTTP, and logging in would stop working. At
+`http://localhost/…` it is left off; at `https://localhost/…`, which XAMPP also serves,
+it is set.
+
 ### Sources
 
 - Provided word lists taken from: https://github.com/seanpatlan/wordle-words/tree/main
