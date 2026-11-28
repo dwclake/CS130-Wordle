@@ -1,0 +1,9 @@
+# Keeps the settings files from being requested directly: they hold the database
+# password, and are only ever meant to be read by PHP.
+#
+# Author: Devon Webb
+# Created: 2026-11-28
+
+<FilesMatch "^config(\.example)?\.php$">
+	Require all denied
+</FilesMatch>

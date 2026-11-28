@@ -1,0 +1,6 @@
+# The files here are included by the endpoints, never requested on their own.
+#
+# Author: Devon Webb
+# Created: 2026-11-28
+
+Require all denied

@@ -1,0 +1,7 @@
+# The schema, the word lists and the setup scripts are run from the command line, and
+# must not be reachable from a browser.
+#
+# Author: Devon Webb
+# Created: 2026-11-28
+
+Require all denied
