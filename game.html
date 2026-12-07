@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play | Word Check</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Word Check</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="creator.html">Creators</a>
+        <a href="game.html" aria-current="page">Play</a>
+        <a href="account.html">Account</a>
+        <a href="leaderboard.html">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Play</h1>
+    <div class="game-layout">
+      <section class="card play-card" aria-label="Word game">
+        <div class="game-bar">
+          <span>Time <strong id="timer">00:00</strong></span>
+          <span>Possible points <strong id="possible-score">1,024</strong></span>
+        </div>
+        <!-- JavaScript creates all 30 tiles and the three keyboard rows. -->
+        <div id="board" class="board" role="group" aria-label="Guess board"></div>
+        <p id="game-message" class="message" role="status">Loading the word list…</p>
+        <div id="keyboard" class="keyboard" role="group" aria-label="On-screen keyboard"></div>
+        <section class="result-panel" id="game-result" aria-labelledby="result-title" hidden>
+          <h2 id="result-title">Round result</h2>
+          <p id="result-detail" role="status"></p>
+          <p id="save-message" role="status"></p>
+        </section>
+        <div class="actions game-actions">
+          <button id="new-game" type="button" class="button secondary" disabled>New game</button>
+        </div>
+      </section>
+      <aside class="game-sidebar">
+        <section class="card">
+          <h2>Letter clues</h2>
+          <ul class="legend">
+            <li><span class="clue" data-state="correct" aria-hidden="true">✓</span> Right letter and position</li>
+            <li><span class="clue" data-state="present" aria-hidden="true">~</span> Right letter, different position</li>
+            <li><span class="clue" data-state="absent" aria-hidden="true">-</span> No unused match</li>
+          </ul>
+        </section>
+        <section class="card">
+          <h2>Player statistics</h2>
+          <p id="player-note" role="status">Checking your account…</p>
+          <dl id="statistics" class="statistics" hidden>
+            <div><dt>Total score</dt><dd data-stat="score">—</dd></div>
+            <div><dt>Games played</dt><dd data-stat="games_played">—</dd></div>
+            <div><dt>Completed games</dt><dd data-stat="completed_games">—</dd></div>
+            <div><dt>Games won</dt><dd data-stat="games_won">—</dd></div>
+            <div><dt>Total time</dt><dd data-stat="total_time_seconds">—</dd></div>
+          </dl>
+          <a id="player-account" href="account.html" hidden>Log in or create an account</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">Word Check · CSci 130 Web Programming</footer>
+</body>
+</html>

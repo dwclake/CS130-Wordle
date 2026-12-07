@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rules | Word Check</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Word Check</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="rules.html" aria-current="page">Rules</a>
+        <a href="creator.html">Creators</a>
+        <a href="game.html">Play</a>
+        <a href="account.html">Account</a>
+        <a href="leaderboard.html">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Rules</h1>
+    <p class="intro">Find the hidden five-letter word in six guesses or fewer.</p>
+    <div class="columns">
+      <section class="card">
+        <h2>Submitting a guess</h2>
+        <p>Type five letters or use the on-screen keyboard, then press Enter. Each guess must be in the game’s word list. Rejected words leave your current guess and attempt count in place.</p>
+        <h2>Reading the clues</h2>
+        <ul class="legend">
+          <li><span class="clue" data-state="correct" aria-hidden="true">✓</span> Right letter and position</li>
+          <li><span class="clue" data-state="present" aria-hidden="true">~</span> Right letter, different position</li>
+          <li><span class="clue" data-state="absent" aria-hidden="true">-</span> No unused match for this letter</li>
+        </ul>
+        <p>The game marks letters in the right position first. A letter can receive a positive clue only as many times as it appears in the answer. If the answer has one A and you guess two, only one A will get a positive clue.</p>
+      </section>
+      <section class="card">
+        <h2>Scoring</h2>
+        <table class="scores">
+          <thead><tr><th scope="col">Solved on guess</th><th scope="col">Points</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>1,024</td></tr>
+            <tr><th scope="row">2</th><td>512</td></tr>
+            <tr><th scope="row">3</th><td>256</td></tr>
+            <tr><th scope="row">4</th><td>128</td></tr>
+            <tr><th scope="row">5</th><td>64</td></tr>
+            <tr><th scope="row">6</th><td>32</td></tr>
+            <tr><th scope="row">Unsolved</th><td>0</td></tr>
+          </tbody>
+        </table>
+        <p>A round ends when you solve the word or use all six guesses. The game then reveals the word, your points and your time.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">Word Check · CSci 130 Web Programming</footer>
+</body>
+</html>

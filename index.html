@@ -1,14 +1,53 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<title>Wordle</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="stylesheet" href="index.css" />
-		<script src="index.js" defer></script>
-	</head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Word Check</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Word Check</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="creator.html">Creators</a>
+        <a href="game.html">Play</a>
+        <a href="account.html">Account</a>
+        <a href="leaderboard.html">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
 
-	<body>
-		<h1>TBD</h1>
-	</body>
+  <main id="main">
+    <section class="hero">
+      <div>
+        <p class="course">CSci 130 Wordle Project</p>
+        <h1>Find the word in six guesses.</h1>
+        <p class="intro">Guess a five-letter word. After each try, use the clues to narrow down your next guess.</p>
+        <div class="actions">
+          <a class="button" href="game.html">Play a round</a>
+          <a class="button secondary" href="rules.html">Read the rules</a>
+        </div>
+      </div>
+      <div class="example-board card">
+        <h2>How a guess looks</h2>
+        <div class="example-row" aria-label="Slate. S is absent, L is misplaced, A is correct, T and E are absent.">
+          <span class="tile" data-state="absent" data-mark="-">S</span>
+          <span class="tile" data-state="present" data-mark="~">L</span>
+          <span class="tile" data-state="correct" data-mark="✓">A</span>
+          <span class="tile" data-state="absent" data-mark="-">T</span>
+          <span class="tile" data-state="absent" data-mark="-">E</span>
+        </div>
+        <p>A stays in position three. Try L in a different spot.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Word Check · CSci 130 Web Programming</footer>
+</body>
 </html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard | Word Check</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js" defer></script>
+  <script src="leaderboard.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Word Check</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="creator.html">Creators</a>
+        <a href="game.html">Play</a>
+        <a href="account.html">Account</a>
+        <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Leaderboard</h1>
+    <p class="intro">See how signed-in players rank. Select a column heading to change the sorting.</p>
+    <section class="card">
+      <p id="leaderboard-message" class="message" role="status">Loading leaderboard…</p>
+      <button id="leaderboard-retry" type="button" class="button secondary" hidden>Retry</button>
+      <div class="table-scroll" role="region" aria-label="Player rankings" tabindex="0">
+        <!-- The sort controls are buttons so they also work with Enter and Space. -->
+        <table class="leaderboard">
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-sort="username">Player <span aria-hidden="true"></span></button></th>
+              <th scope="col" aria-sort="descending"><button type="button" data-sort="score">Score <span aria-hidden="true">↓</span></button></th>
+              <th scope="col"><button type="button" data-sort="games_played">Games played <span aria-hidden="true"></span></button></th>
+              <th scope="col"><button type="button" data-sort="total_time_seconds">Total time <span aria-hidden="true"></span></button></th>
+              <th scope="col"><button type="button" data-sort="completed_games">Completed games <span aria-hidden="true"></span></button></th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Word Check · CSci 130 Web Programming</footer>
+</body>
+</html>

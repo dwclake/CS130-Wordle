@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account | Word Check</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js" defer></script>
+  <script src="account.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Word Check</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="creator.html">Creators</a>
+        <a href="game.html">Play</a>
+        <a href="account.html" aria-current="page">Account</a>
+        <a href="leaderboard.html">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Account</h1>
+    <p id="account-message" class="message" role="status">Checking your account…</p>
+    <section id="account-session" class="card text-card" hidden>
+      <h2>Signed in</h2>
+      <p id="signed-in-user"></p>
+      <div class="actions">
+        <a class="button" href="game.html">Play</a>
+        <button id="logout" class="button secondary" type="button">Log out</button>
+      </div>
+    </section>
+
+    <!-- The forms appear once the page knows whether a session already exists. -->
+    <div id="account-forms" class="columns" hidden>
+      <section class="card">
+        <h2>Log in</h2>
+        <form id="login-form" method="post">
+          <label for="login-name">Username</label>
+          <input id="login-name" name="username" autocomplete="username" required>
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" name="password" autocomplete="current-password" required>
+          <button type="submit" class="button">Log in</button>
+        </form>
+      </section>
+      <section class="card">
+        <h2>Create an account</h2>
+        <form id="register-form" method="post">
+          <label for="register-name">Username</label>
+          <input id="register-name" name="username" autocomplete="username" minlength="3" maxlength="20"
+            pattern="[A-Za-z0-9_]{3,20}" aria-describedby="username-help" required>
+          <small id="username-help">Use 3–20 letters, digits, or underscores.</small>
+          <label for="register-password">Password</label>
+          <input id="register-password" type="password" name="password" autocomplete="new-password"
+            minlength="8" maxlength="72" aria-describedby="password-help" required>
+          <small id="password-help">Use 8–72 characters, including an uppercase letter, a lowercase letter, and a digit.</small>
+          <button type="submit" class="button">Create account</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">Word Check · CSci 130 Web Programming</footer>
+</body>
+</html>
